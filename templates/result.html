@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyGenie AI - Actions Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#0b1326",
+                      "on-secondary-container": "#00424e",
+                      "tertiary-fixed": "#e9ddff",
+                      "inverse-primary": "#4d44e3",
+                      "inverse-surface": "#dae2fd",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "surface": "#0b1326",
+                      "secondary-container": "#03b5d3",
+                      "on-background": "#dae2fd",
+                      "surface-container": "#171f33",
+                      "secondary-fixed": "#acedff",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "on-secondary": "#003640",
+                      "surface-bright": "#31394d",
+                      "on-tertiary-container": "#e3d5ff",
+                      "surface-variant": "#2d3449",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#c7c4d8",
+                      "tertiary-container": "#6f3dd9",
+                      "on-tertiary-fixed": "#23005c",
+                      "surface-dim": "#0b1326",
+                      "surface-container-highest": "#2d3449",
+                      "on-primary": "#1d00a5",
+                      "on-tertiary": "#3c0091",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "outline-variant": "#464555",
+                      "primary-container": "#4f46e5",
+                      "secondary": "#4cd7f6",
+                      "surface-tint": "#c3c0ff",
+                      "surface-container-low": "#131b2e",
+                      "outline": "#918fa1",
+                      "on-primary-fixed": "#0f0069",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "primary": "#c3c0ff",
+                      "on-surface": "#dae2fd",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-primary-container": "#dad7ff",
+                      "primary-fixed": "#e2dfff",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "surface-container-lowest": "#060e20",
+                      "tertiary": "#d0bcff",
+                      "error": "#ffb4ab",
+                      "inverse-on-surface": "#283044",
+                      "surface-container-high": "#222a3d",
+                      "on-secondary-fixed": "#001f26",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "48px",
+                      "container-padding-mobile": "20px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "stack-sm": "12px",
+                      "container-padding-desktop": "40px",
+                      "stack-md": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gradient-border-focus:focus-within {
+            border-color: transparent;
+            background-image: linear-gradient(#0b1326, #0b1326), linear-gradient(to right, #4f46e5, #03b5d3);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .ambient-glow {
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full backdrop-blur-xl border-b border-white/10 z-50 bg-white/5 dark:bg-surface-container/10 h-20 flex items-center shadow-sm shadow-primary/5">
+<div class="flex justify-between items-center w-full px-container-padding-desktop max-w-7xl mx-auto h-full">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-headline-md font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">StudyGenie AI</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Library</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-white/10 focus-within:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48" placeholder="Search notes..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="auto_awesome">auto_awesome</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-white/20">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXo1sXDOc8b8SnfNjNkDPfgu5vsoiQj_PmxHlP3ISef4550XCsB9lh41FiaZTDrGFqXsvbhdMf3w8hjI9PkteH_XrEL8AK5GG685REdBI4DgaRr5eUvQTp9Gu3guW10cVzrePXt04B6ZW27F8Jtr_Jx1mOcDr3GMm7k-TpNB80xiKjyV4n2sUU-qf-R1vwy3DiVAAgVpyBp9iZ1LNGMbDIcYrd7vFxs-Pq9ZGPGdTtUig-vg8UnxetIfVKxQz36BiEBSL7vX0WWdw"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-32 pb-20 px-container-padding-desktop max-w-7xl mx-auto w-full relative">
+<!-- Ambient Background Glows -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary ambient-glow rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary ambient-glow rounded-full"></div>
+<!-- Dashboard Header -->
+<section class="mb-stack-lg">
+<div class="flex items-center gap-4 mb-stack-sm">
+<span class="px-3 py-1 bg-secondary-container/20 text-secondary text-label-sm font-label-sm rounded-full uppercase tracking-widest border border-secondary/20">Active Workspace</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight mb-stack-sm">Actions Dashboard</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Leverage powerful AI tools to transform your Biology notes into comprehensive study materials in seconds.</p>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Source Document -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<h3 class="text-label-md font-label-md text-secondary/80 uppercase tracking-widest">Selected Source</h3>
+<div class="glass-card p-stack-md rounded-xl flex flex-col items-center text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl flex items-center justify-center mb-4 border border-white/10 shadow-xl">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-1">Biology_Notes.pdf</h2>
+<p class="text-body-md text-on-surface-variant mb-6">Uploaded 2 hours ago • 14 Pages</p>
+<div class="flex gap-2 w-full">
+<button class="flex-1 py-3 px-4 glass-card rounded-lg text-label-md font-label-md flex items-center justify-center gap-2 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span> Preview
+                        </button>
+<button class="p-3 glass-card rounded-lg text-on-surface-variant hover:text-error transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Stats Card -->
+<div class="glass-card p-6 rounded-xl">
+<h4 class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-4">Content Breakdown</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-label-md mb-1">
+<span>Reading Complexity</span>
+<span class="text-secondary">College Level</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-primary w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-md mb-1">
+<span>Key Topics Found</span>
+<span class="text-primary">24 Concepts</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Actions Bento Grid -->
+<div class="lg:col-span-8">
+<h3 class="text-label-md font-label-md text-secondary/80 uppercase tracking-widest mb-6">AI Generation Tools</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- AI Summary -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full group hover:shadow-[0_0_30px_rgba(79,70,229,0.15)]">
+<div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="summarize">summarize</span>
+</div>
+<h4 class="text-headline-md font-headline-md text-on-surface mb-2">AI Summary</h4>
+<p class="text-body-md text-on-surface-variant mb-8 flex-grow">Transform lengthy chapters into structured, high-impact study summaries with key bullet points.</p>
+<form action="/summary" method="POST">
+<button class="w-full py-4 bg-gradient-to-r from-primary-container to-tertiary-container rounded-lg text-white font-label-md flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-[0.98] transition-all" type="submit">
+                                Generate Summary
+                                <span class="material-symbols-outlined text-sm">auto_fix_high</span>
+</button>
+</form>
+</div>
+<!-- Quiz Generator -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full group hover:shadow-[0_0_30px_rgba(3,181,211,0.15)]">
+<div class="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="quiz">quiz</span>
+</div>
+<h4 class="text-headline-md font-headline-md text-on-surface mb-2">Quiz Generator</h4>
+<p class="text-body-md text-on-surface-variant mb-8 flex-grow">Create exam-style multiple choice or short answer questions based specifically on your text.</p>
+<form action="/quiz" method="POST">
+<button class="w-full py-4 bg-gradient-to-r from-secondary-container to-primary-container rounded-lg text-white font-label-md flex items-center justify-center gap-2 shadow-lg shadow-secondary/20 hover:shadow-secondary/40 active:scale-[0.98] transition-all" type="submit">
+                                Generate Quiz
+                                <span class="material-symbols-outlined text-sm">edit_note</span>
+</button>
+</form>
+</div>
+<!-- Flashcards -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full group hover:shadow-[0_0_30px_rgba(208,188,255,0.15)]">
+<div class="w-12 h-12 rounded-lg bg-tertiary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="style">style</span>
+</div>
+<h4 class="text-headline-md font-headline-md text-on-surface mb-2">Flashcards</h4>
+<p class="text-body-md text-on-surface-variant mb-8 flex-grow">Generate memory-optimized cards for Spaced Repetition systems like Anki or Quizlet.</p>
+<form action="/flashcards" method="POST">
+<button class="w-full py-4 bg-gradient-to-r from-tertiary-container to-primary-container rounded-lg text-white font-label-md flex items-center justify-center gap-2 shadow-lg shadow-tertiary/20 hover:shadow-tertiary/40 active:scale-[0.98] transition-all" type="submit">
+                                Generate Flashcards
+                                <span class="material-symbols-outlined text-sm">view_carousel</span>
+</button>
+</form>
+</div>
+<!-- Ask AI -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full">
+
+<h4 class="text-headline-md font-headline-md text-on-surface mb-4">
+Ask AI
+</h4>
+
+<p class="text-body-md text-on-surface-variant mb-6">
+Ask questions from your uploaded PDF.
+</p>
+
+<form action="/ask" method="POST">
+
+<input
+type="text"
+name="question"
+placeholder="Ask anything..."
+required
+class="w-full mb-4 rounded-lg bg-surface-container-highest border border-white/10 text-white p-3"
+/>
+
+<button
+type="submit"
+class="w-full py-4 bg-gradient-to-r from-primary-container to-tertiary-container rounded-lg text-white font-label-md"
+>
+Ask AI
+</button>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Visualization -->
+<section class="mt-20">
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 p-10">
+<h3 class="text-headline-lg font-headline-lg text-on-surface mb-4">Neural Knowledge Map</h3>
+<p class="text-body-lg text-on-surface-variant mb-6">Explore the interconnected concepts within your Biology notes through our AI-generated semantic graph. See how "Cell Division" links to "Mitosis" and "Genetic Variation" in 3D space.</p>
+<button class="px-6 py-3 border border-primary/40 text-primary font-label-md rounded-full hover:bg-primary/10 transition-all flex items-center gap-2">
+                        View Interactive Map
+                        <span class="material-symbols-outlined">hub</span>
+</button>
+</div>
+<div class="md:w-1/2 h-64 md:h-96 relative">
+<img alt="Knowledge Visualization" class="w-full h-full object-cover" data-alt="A futuristic 3D visualization of a neural network map with glowing nodes and cyan and indigo connecting lines against a deep dark background. The scene represents a complex knowledge graph for biology education, with soft ambient light glowing from the core and floating particles adding depth and a sense of intelligent motion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYyk3M3AchY5b6wdk64X-hsooHTY5Gd38u3ANm3HhS9uKfnz8xhDDaUMr_xMP2hShqyoE1N4Ua_yia85i-hwCEo6J48yJJftUIazDcjNjG5d062H4bkuGIfwjmkwFqrd6uD-mAJ20vr6WZBOId5iP9MSiDRre7PPhlywRrm_0jN7HCsfftItosVXz_CvRWMQvuHDKGcQfQR7OdqKykdx5Z4M-nejtJsQx1BxQgLgGGAKbUZK8o7-jcbjsqYMinC2U2NJpbiCOvluE"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background to-transparent md:from-background md:to-transparent"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-background border-t border-white/5 w-full py-12 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-container-padding-desktop max-w-7xl mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface mb-2">StudyGenie AI</span>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-80">© 2024 StudyGenie AI. Cognitive Empowerment through Intelligence.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">AI Ethics</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">public</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">forum</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for button press
+        document.querySelectorAll('button:not(:disabled)').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = '';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = '';
+            });
+        });
+
+        // Add subtle parallax effect to ambient glows based on mouse position
+        document.addEventListener('mousemove', (e) => {
+            const glows = document.querySelectorAll('.ambient-glow');
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            
+            glows.forEach((glow, index) => {
+                const multiplier = index === 0 ? 1 : -1;
+                glow.style.transform = `translate(${x * multiplier}px, ${y * multiplier}px)`;
+            });
+        });
+    </script>
+</body></html>

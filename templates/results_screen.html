@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .ambient-glow {
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#0b1326",
+                        "on-secondary-container": "#00424e",
+                        "tertiary-fixed": "#e9ddff",
+                        "inverse-primary": "#4d44e3",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "surface": "#0b1326",
+                        "secondary-container": "#03b5d3",
+                        "on-background": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "secondary-fixed": "#acedff",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-secondary": "#003640",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-container": "#e3d5ff",
+                        "surface-variant": "#2d3449",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c7c4d8",
+                        "tertiary-container": "#6f3dd9",
+                        "on-tertiary-fixed": "#23005c",
+                        "surface-dim": "#0b1326",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary": "#1d00a5",
+                        "on-tertiary": "#3c0091",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "outline-variant": "#464555",
+                        "primary-container": "#4f46e5",
+                        "secondary": "#4cd7f6",
+                        "surface-tint": "#c3c0ff",
+                        "surface-container-low": "#131b2e",
+                        "outline": "#918fa1",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "primary": "#c3c0ff",
+                        "on-surface": "#dae2fd",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary": "#d0bcff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-high": "#222a3d",
+                        "on-secondary-fixed": "#001f26",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "container-padding-mobile": "20px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "container-padding-desktop": "40px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen relative flex flex-col">
+<!-- Ambient Decorative Glows -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary ambient-glow rounded-full"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary ambient-glow rounded-full"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full backdrop-blur-xl border-b border-white/10 z-50 bg-white/5 dark:bg-surface-container/10">
+<div class="flex justify-between items-center w-full px-container-padding-desktop max-w-7xl mx-auto h-20">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">StudyGenie AI</span>
+</div>
+<div class="hidden md:flex items-center gap-stack-md">
+<nav class="flex gap-8">
+<a class="text-on-surface-variant font-medium hover:bg-white/5 hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Study Session</a>
+<a class="text-on-surface-variant font-medium hover:bg-white/5 hover:text-primary transition-colors duration-200" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+<div class="relative group">
+<button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</button>
+</div>
+<div class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden cursor-pointer active:scale-95 transition-transform">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional and friendly male user profile avatar. He has short dark hair and is smiling warmly, set against a clean, softly blurred modern office background with cool blue and violet lighting accents that match the StudyGenie AI brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS8bcA5HL7P7S-eErPwJC0B6r6H7gwR8w1P3NcDCrrQDRuFaGaihdewEauyMagVInaFRUM1iii8HO-wxcXtbwA3fpHi8R8CuKG9LX0sROOV8S9tpY2LYKpcKFTlkuaclxljTdp_V2_YDZAQpr4grc2n2v1Bt_G8DoDbFo5yZsT2QJ6_uEKoW2J28d_LgYUp9i8t73_NRWjW7_PzItbrNtuECofp3xhEQ7ARrtklO3m4OTYJ2cSpgAzLRGNqs6vpJ_qyYjqr_I7zNg"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="mt-24 mb-12 flex-grow px-container-padding-desktop max-w-7xl mx-auto w-full">
+<!-- Results Header Section -->
+<section class="mb-stack-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter">
+<div>
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-2 block">SESSION COMPLETE</span>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Deep Learning: Neural Networks</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 max-w-xl">Great job! You've successfully completed the study session. Below is your AI-generated summary and performance report.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 glass-card text-on-surface hover:bg-white/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-md">content_copy</span>
+<span class="font-medium">Copy Result</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary-container to-tertiary-container text-white shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-md">download</span>
+<span class="font-medium">Download PDF</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Result Canvas: Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Main Summary Card -->
+<div class="md:col-span-8 glass-card rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 shimmer-bg opacity-30 pointer-events-none"></div>
+<div class="p-stack-md border-b border-white/10 flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+                        Executive Summary
+                    </h2>
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary text-label-sm font-label-sm">AI ANALYZED</span>
+</div>
+<div class="p-stack-md space-y-6">
+<div class="space-y-4">
+<h3 class="text-body-lg font-bold text-on-surface">Key Concepts</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                            Neural networks are computational models inspired by the human brain. They consist of layers of interconnected "neurons" that process information. The fundamental unit is the perceptron, which takes multiple inputs, applies weights, and produces an output through an activation function.
+                        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+<h4 class="text-label-md font-label-md text-primary mb-2">Backpropagation</h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">The algorithm used to calculate the gradient of the loss function with respect to weights.</p>
+</div>
+<div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+<h4 class="text-label-md font-label-md text-secondary mb-2">Activation Functions</h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">Non-linear functions like ReLU, Sigmoid, and Tanh that allow nets to learn complex patterns.</p>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="text-body-lg font-bold text-on-surface">Architecture Overview</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                            Deep learning specifically refers to neural networks with many hidden layers between the input and output. This depth allows the network to learn hierarchical representations of data, such as identifying simple edges in an image before recognizing complex shapes like faces.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Side Cards: Performance & Next Steps -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Performance Card -->
+<div class="glass-card rounded-3xl p-stack-md flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-secondary opacity-50">analytics</span>
+</div>
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/5" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary transition-all duration-1000" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="40" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-headline-lg text-on-surface">88%</span>
+</div>
+</div>
+<h3 class="text-headline-sm font-bold text-on-surface">Mastery Score</h3>
+<p class="text-label-md font-label-md text-on-surface-variant mt-2">You're in the top 5% of learners on this topic today!</p>
+</div>
+<!-- AI Recommendations -->
+<div class="glass-card rounded-3xl p-stack-md">
+<h3 class="text-label-md font-label-md text-primary uppercase tracking-widest mb-4">AI Recommendations</h3>
+<div class="space-y-stack-sm">
+<div class="flex items-start gap-3 group cursor-pointer p-2 rounded-xl hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-secondary mt-1">quiz</span>
+<div>
+<p class="text-body-md font-medium text-on-surface">Practice Quiz: Backprop</p>
+<p class="text-label-sm text-on-surface-variant">Focus on weight optimization.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 group cursor-pointer p-2 rounded-xl hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-primary mt-1">style</span>
+<div>
+<p class="text-body-md font-medium text-on-surface">Review 12 Flashcards</p>
+<p class="text-label-sm text-on-surface-variant">Strengthen term recall.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action CTA -->
+<button class="w-full flex items-center justify-center gap-3 px-6 py-5 rounded-2xl glass-modal text-on-surface hover:bg-white/10 hover:border-primary/50 transition-all group" onclick="window.location.reload()">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="font-bold text-body-lg">Back to Dashboard</span>
+</button>
+</div>
+<!-- Bottom Row: Content Visualization -->
+<div class="md:col-span-12 glass-card rounded-3xl overflow-hidden p-stack-md flex flex-col md:flex-row items-center gap-gutter">
+<div class="w-full md:w-1/3 h-48 rounded-2xl overflow-hidden border border-white/10 relative">
+<img class="w-full h-full object-cover" data-alt="An abstract 3D visualization of a neural network with glowing interconnected nodes and vibrant streaks of blue and violet light representing data flow. The scene is set in a dark, infinite cyber-space, with high-fidelity glass-like textures and soft peripheral glows that evoke a sense of deep machine intelligence and complex structural harmony." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUNex9yPrgAWmWqWXBwFWc2DNaUhF1mJBNWwmbNGg-7KKxHhZSnTz1zO3AxN7UAXWpVctZq7XSASlF0NyJXyoJNrt0J5ihib54_DwikJ7kU_2RDAoWsjjPxm9CIiQ3S0SBkuNCfdy4n8Y2sK7VVz4bKJdgqP1BBMO-CaXOMLStmNZvAWw_FwvLTa32JGjtwLUJ4ibHW3aXH2_HkTMsoEllsp5rBwUIUxQqIKYTV9Gk5B68OhIM669a767ukqnyyhIww_Dk5s64e6I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="text-label-sm font-label-sm text-white bg-primary px-2 py-1 rounded">INFOGRAPHIC</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="text-headline-md font-headline-md text-on-surface">Knowledge Graph Insight</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2">The AI has mapped your understanding of "Deep Learning" against the broader "Artificial Intelligence" curriculum. You are ready to advance to <strong>Convolutional Neural Networks (CNNs)</strong>.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-label-sm text-on-surface">Data Science</span>
+<span class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-label-sm text-on-surface">Python</span>
+<span class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-label-sm text-on-surface">Linear Algebra</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto w-full py-12 border-t border-white/5 bg-surface-container-lowest dark:bg-background">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-container-padding-desktop max-w-7xl mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">StudyGenie AI</span>
+<p class="text-label-md font-label-md text-on-surface-variant mt-2">© 2024 StudyGenie AI. Cognitive Empowerment through Intelligence.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-md" href="#">AI Ethics</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-md" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Update progress bar on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const circle = document.querySelector('circle.text-secondary');
+            if (circle) {
+                circle.style.strokeDashoffset = "43.7"; // Calculated for 88%
+            }
+        });
+        
+        // Button hover effect for Copy
+        const copyBtn = document.querySelector('button:has(.material-symbols-outlined:contains("content_copy"))');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const originalText = copyBtn.querySelector('span:not(.material-symbols-outlined)').innerText;
+                copyBtn.querySelector('span:not(.material-symbols-outlined)').innerText = 'Copied!';
+                setTimeout(() => {
+                    copyBtn.querySelector('span:not(.material-symbols-outlined)').innerText = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+</body></html>
